@@ -76,6 +76,7 @@ class KotlinCoreTest : FunSpec({
                 "dokkaGenerate",
                 "dokkaGenerateHtml",
                 "jacocoTestReport",
+                "processMarkdown",
                 "test",
             )
         val result = testInstance.runTask("tasks")

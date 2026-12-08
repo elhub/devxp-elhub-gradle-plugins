@@ -12,6 +12,7 @@ jacoco = "0.8.16"
 jfrog = "6.0.4"
 kotest = "6.2.6"
 kotlin = "2.4.21"
+kotlinx-serialization = "1.9.0"
 owasp-dependency = "13.0.0"
 shadow = "9.6.1"
 test-logger = "4.0.0"
@@ -22,6 +23,7 @@ build-jfrog-build-info = { group = "org.jfrog.buildinfo", name = "build-info-ext
 build-shadow-plugin = { group = "com.gradleup.shadow", name = "shadow-gradle-plugin", version.ref = "shadow" }
 docs-dokka-plugin = { group ="org.jetbrains.dokka", name ="dokka-gradle-plugin", version.ref = "dokka"}
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 test-logger-plugin = { group = "com.adarshr", name = "gradle-test-logger-plugin", version.ref = "test-logger" }
 test-kotest-runner-junit5 = { group = "io.kotest", name = "kotest-runner-junit5", version.ref = "kotest" }
 version-gradle-versions-plugin = { group = "io.github.ben-manes", name = "gradle-versions-plugin", version.ref = "gradle-versions" }

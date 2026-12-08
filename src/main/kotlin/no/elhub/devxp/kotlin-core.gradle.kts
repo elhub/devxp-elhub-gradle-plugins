@@ -4,6 +4,7 @@ package no.elhub.devxp
 import com.adarshr.gradle.testlogger.theme.ThemeType
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import no.elhub.devxp.coverage.CoverageReporter
+import no.elhub.devxp.markdown.ProcessMarkdown
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.owasp.dependencycheck.gradle.tasks.Aggregate
 import org.owasp.dependencycheck.gradle.tasks.Analyze
@@ -182,6 +183,20 @@ dokka {
             localDirectory.set(file("src/main/kotlin"))
         }
     }
+}
+
+/*
+ * Markdown vocabulary
+ */
+tasks.register<ProcessMarkdown>("processMarkdown") {
+    group = "documentation"
+    description = "Updates vocabulary markers in README.md and docs/**/*.md from the vocabulary service."
+    projectDirectory.set(layout.projectDirectory)
+    vocabularyUrl.set(
+        providers.gradleProperty("vocabularyUrl")
+            .orElse("https://vocabulary.test9.elhub.cloud/downloads/concepts")
+    )
+    language.set(providers.gradleProperty("vocabularyLanguage").orElse("en"))
 }
 
 /*

@@ -56,6 +56,32 @@ OWASP dependency check comes with all the above plugins, You can run dependency-
 ./gradlew dependencyCheckAnalyze
 ```
 
+## Markdown vocabulary
+
+The `kotlin-core` plugin (and its derived plugins) provides an opt-in `processMarkdown` task.
+It updates vocabulary labels and definitions in `README.md` and `docs/**/*.md` in place:
+
+```markdown
+### <!-- vocab:label authorization_grant_status_active -->Active<!-- /vocab -->
+
+<!-- vocab:definition authorization_grant_status_active -->
+Status indicating that an authorization grant is currently valid and usable.
+<!-- /vocab -->
+```
+
+```bash
+./gradlew processMarkdown
+./gradlew processMarkdown -PvocabularyLanguage=no -PvocabularyUrl=https://vocabulary.test9.elhub.cloud/downloads/concepts
+```
+
+The default language is `en`. The default service base URL is
+`https://vocabulary.test9.elhub.cloud/downloads/concepts`; concepts are fetched as `<base>/<id>.jsonld`.
+The service must return an expanded JSON-LD array with SKOS `prefLabel` and `definition` values.
+Each concept is fetched once per run, only when referenced. Markers and surrounding whitespace are
+preserved; fetched text is collapsed to one line and HTML/table delimiters are escaped.
+Malformed or unpaired markers, missing concepts, missing or ambiguous translations, and fetch failures
+fail the task before any files are changed. This task is not part of the normal build.
+
 ## Testing
 
 All the plugins can be tested using Gradle:
