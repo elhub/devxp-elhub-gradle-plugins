@@ -75,7 +75,10 @@ class ProcessMarkdownTest : FunSpec({
         root.resolve("settings.gradle.kts").writeText("""rootProject.name = "markdown-test"""")
         root.resolve("build.gradle.kts").writeText("""plugins { id("no.elhub.devxp.kotlin-core") }""")
         val runner = GradleRunner.create().withProjectDir(root).withPluginClasspath().withArguments(
-            "processMarkdown", "-PvocabularyUrl=$baseUrl", "-PvocabularyLanguage=no", "--configuration-cache",
+            "processMarkdown",
+            "-PvocabularyUrl=$baseUrl",
+            "-PvocabularyLanguage=no",
+            "--configuration-cache",
             "-Dplatform.random.idempotence.check.rate=0"
         )
         root.resolve("docs/nested/page.md").writeText(label)
