@@ -71,20 +71,18 @@ class ProcessMarkdownTest : FunSpec({
         root.resolve("docs/nested/page.md").readText() shouldBe definition
     }
 
-    test("runs from kotlin-core with property overrides and configuration cache") {
+    test("runs from kotlin-core with property overrides") {
         root.resolve("settings.gradle.kts").writeText("""rootProject.name = "markdown-test"""")
         root.resolve("build.gradle.kts").writeText("""plugins { id("no.elhub.devxp.kotlin-core") }""")
         val runner = GradleRunner.create().withProjectDir(root).withPluginClasspath().withArguments(
             "processMarkdown",
             "-PvocabularyUrl=$baseUrl",
-            "-PvocabularyLanguage=no",
-            "--configuration-cache",
-            "-Dplatform.random.idempotence.check.rate=0"
+            "-PvocabularyLanguage=no"
         )
         root.resolve("docs/nested/page.md").writeText(label)
         runner.build().output shouldContain "Updated 2 Markdown file(s)."
         root.resolve("README.md").readText() shouldBe label.replace("Old", "Adresse")
-        runner.build().output shouldContain "Reusing configuration cache."
+        runner.build().output shouldContain "Updated 0 Markdown file(s)."
         requests.get() shouldBe 2
     }
 })

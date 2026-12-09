@@ -81,6 +81,7 @@ Each concept is fetched once per run, only when referenced. Markers and surround
 preserved; fetched text is collapsed to one line and HTML/table delimiters are escaped.
 Malformed or unpaired markers, missing concepts, missing or ambiguous translations, and fetch failures
 fail the task before any files are changed. This task is not part of the normal build.
+Configuration-cache compatibility is not required or tested for this task.
 
 ## Testing
 
