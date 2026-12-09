@@ -33,6 +33,7 @@ group = "no.elhub.devxp"
  */
 dependencies {
     implementation(libs.kotlin.gradle.plugin)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.version.gradle.versions.plugin)
     implementation(libs.gradle.jib.plugin)
     implementation(libs.test.logger.plugin)
