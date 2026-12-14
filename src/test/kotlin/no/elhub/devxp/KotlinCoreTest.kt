@@ -5,7 +5,6 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.gradle.testfixtures.ProjectBuilder
-import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.gradle.testkit.runner.UnexpectedBuildFailure
 
@@ -56,9 +55,6 @@ class KotlinCoreTest : FunSpec({
 
         test("should configure test logging and Jacoco correctly") {
             val testTask = project.tasks.getByName("test") as org.gradle.api.tasks.testing.Test
-
-            val jacocoExtension = project.extensions.getByType(JacocoPluginExtension::class.java)
-            jacocoExtension.toolVersion shouldBe "0.8.15"
 
             val jacocoTestReportTask = project.tasks.getByName("jacocoTestReport") as JacocoReport
             jacocoTestReportTask.dependsOn(testTask)

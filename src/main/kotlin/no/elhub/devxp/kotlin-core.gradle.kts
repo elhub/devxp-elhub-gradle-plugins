@@ -55,10 +55,6 @@ tasks.test {
     finalizedBy(tasks.jacocoTestReport)
 }
 
-jacoco {
-    toolVersion = "0.8.15"
-}
-
 tasks.jacocoTestReport {
     dependsOn(tasks.test) // tests are required to run before generating the report
     finalizedBy(tasks["printCoverage"])
