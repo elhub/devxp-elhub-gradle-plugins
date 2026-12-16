@@ -13,7 +13,7 @@ jfrog = "6.0.6"
 kotest = "6.2.7"
 kotlin = "2.5.0"
 kotlinx-serialization = "1.13.0"
-owasp-dependency = "13.0.0"
+owasp-dependency = "13.1.0"
 shadow = "9.6.1"
 test-logger = "4.0.0"
 
